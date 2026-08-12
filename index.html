@@ -41,7 +41,6 @@
     // Applied before first paint to avoid a theme flash.
     (function () {
       var root = document.documentElement;
-      root.classList.add("js");
       try {
         var saved = localStorage.getItem("theme");
         var system = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
@@ -112,22 +111,22 @@
     <!-- ── Hero ───────────────────────────────────────────── -->
     <section class="hero section" aria-labelledby="hero-title">
       <div class="hero-content">
-        <p class="status-pill" data-reveal>
+        <p class="status-pill">
           <span class="status-dot" aria-hidden="true"></span>
           Open to new opportunities
         </p>
 
-        <h1 id="hero-title" data-reveal>
+        <h1 id="hero-title">
           Hi, I&rsquo;m <span class="grad">Deema</span><br />Full-Stack Developer.
         </h1>
 
-        <p class="hero-text" data-reveal>
+        <p class="hero-text">
           I design, develop, and support reliable digital solutions &mdash; secure APIs, system
           integrations, and web applications built with Java, Spring&nbsp;Boot, React, SQL, and
           cloud technologies.
         </p>
 
-        <div class="hero-actions" data-reveal>
+        <div class="hero-actions">
           <a class="btn primary" href="#work">
             View work
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
@@ -135,7 +134,7 @@
           <a class="btn secondary" href="#contact">Get in touch</a>
         </div>
 
-        <ul class="social-row" data-reveal>
+        <ul class="social-row">
           <li>
             <a href="https://github.com/deemaio" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
               <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 1.8a10.2 10.2 0 0 0-3.2 19.9c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0 0 12 1.8z"/></svg>
@@ -157,7 +156,7 @@
         </ul>
       </div>
 
-      <div class="hero-visual" data-reveal>
+      <div class="hero-visual">
         <div class="code-window">
           <div class="window-bar">
             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -175,35 +174,35 @@
         </div>
       </div>
 
-      <dl class="stat-row" data-reveal>
+      <dl class="stat-row">
         <div class="stat">
           <dt>Years in software development</dt>
-          <dd><span data-count="3">3</span></dd>
+          <dd><span>3</span></dd>
         </div>
         <div class="stat">
           <dt>Years of wider IT experience</dt>
-          <dd><span data-count="5">5</span><em>+</em></dd>
+          <dd><span>5</span><em>+</em></dd>
         </div>
         <div class="stat">
           <dt>Industries delivered in</dt>
-          <dd><span data-count="3">3</span></dd>
+          <dd><span>3</span></dd>
         </div>
         <div class="stat">
           <dt>Countries worked across</dt>
-          <dd><span data-count="2">2</span></dd>
+          <dd><span>2</span></dd>
         </div>
       </dl>
     </section>
 
     <!-- ── About ──────────────────────────────────────────── -->
     <section id="about" class="section" aria-labelledby="about-title">
-      <div class="section-heading" data-reveal>
+      <div class="section-heading">
         <p class="eyebrow">About</p>
         <h2 id="about-title">Product-focused engineering with reliable delivery.</h2>
       </div>
 
       <div class="about-grid">
-        <div class="about-text" data-reveal>
+        <div class="about-text">
           <p>
             I am a Full-Stack Developer with <strong>3 years of software development experience</strong>
             and over <strong>5 years of wider IT experience</strong> across healthcare,
@@ -217,7 +216,7 @@
           </p>
         </div>
 
-        <ul class="value-list" data-reveal>
+        <ul class="value-list">
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6.2v5.1c0 4.5 3.2 8.7 7.5 9.7 4.3-1 7.5-5.2 7.5-9.7V6.2L12 3z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>
             <div>
@@ -245,13 +244,13 @@
 
     <!-- ── Experience ─────────────────────────────────────── -->
     <section id="experience" class="section" aria-labelledby="experience-title">
-      <div class="section-heading" data-reveal>
+      <div class="section-heading">
         <p class="eyebrow">Experience</p>
         <h2 id="experience-title">Professional background.</h2>
       </div>
 
       <ol class="timeline">
-        <li class="timeline-item" data-reveal>
+        <li class="timeline-item">
           <div class="timeline-meta">
             <span class="timeline-period">2021 &ndash; 2024</span>
             <span class="timeline-place">Singapore</span>
@@ -270,7 +269,7 @@
           </div>
         </li>
 
-        <li class="timeline-item" data-reveal>
+        <li class="timeline-item">
           <div class="timeline-meta">
             <span class="timeline-period">Earlier</span>
             <span class="timeline-place">Sri Lanka</span>
@@ -289,7 +288,7 @@
           </div>
         </li>
 
-        <li class="timeline-item" data-reveal>
+        <li class="timeline-item">
           <div class="timeline-meta">
             <span class="timeline-period">Earlier</span>
             <span class="timeline-place">Telecom &amp; Healthcare</span>
@@ -312,7 +311,7 @@
 
     <!-- ── Work ───────────────────────────────────────────── -->
     <section id="work" class="section" aria-labelledby="work-title">
-      <div class="section-heading" data-reveal>
+      <div class="section-heading">
         <p class="eyebrow">Selected work</p>
         <h2 id="work-title">Engineering work worth highlighting.</h2>
         <p class="section-sub">
@@ -322,7 +321,7 @@
       </div>
 
       <div class="card-grid">
-        <article class="card" data-reveal>
+        <article class="card">
           <span class="card-number" aria-hidden="true">01</span>
           <h3>Full-stack application development</h3>
           <p>
@@ -335,7 +334,7 @@
           </ul>
         </article>
 
-        <article class="card" data-reveal>
+        <article class="card">
           <span class="card-number" aria-hidden="true">02</span>
           <h3>API &amp; system integrations</h3>
           <p>
@@ -348,7 +347,7 @@
           </ul>
         </article>
 
-        <article class="card" data-reveal>
+        <article class="card">
           <span class="card-number" aria-hidden="true">03</span>
           <h3>Secure &amp; reliable delivery</h3>
           <p>
@@ -361,7 +360,7 @@
           </ul>
         </article>
 
-        <article class="card" data-reveal>
+        <article class="card">
           <span class="card-number" aria-hidden="true">04</span>
           <h3>Production support &amp; troubleshooting</h3>
           <p>
@@ -378,48 +377,48 @@
 
     <!-- ── Skills ─────────────────────────────────────────── -->
     <section id="skills" class="section" aria-labelledby="skills-title">
-      <div class="section-heading" data-reveal>
+      <div class="section-heading">
         <p class="eyebrow">Skills</p>
         <h2 id="skills-title">Tech stack and strengths.</h2>
       </div>
 
       <div class="skills-grid">
-        <div class="skill-group" data-reveal>
+        <div class="skill-group">
           <h3>Languages</h3>
           <ul class="chips">
             <li>Java</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>HTML &amp; CSS</li>
           </ul>
         </div>
 
-        <div class="skill-group" data-reveal>
+        <div class="skill-group">
           <h3>Frameworks &amp; libraries</h3>
           <ul class="chips">
             <li>Spring Boot</li><li>React</li><li>REST APIs</li><li>Middleware Services</li>
           </ul>
         </div>
 
-        <div class="skill-group" data-reveal>
+        <div class="skill-group">
           <h3>Data</h3>
           <ul class="chips">
             <li>Microsoft SQL Server</li><li>Relational Modelling</li><li>Query Optimisation</li>
           </ul>
         </div>
 
-        <div class="skill-group" data-reveal>
+        <div class="skill-group">
           <h3>Cloud &amp; platforms</h3>
           <ul class="chips">
             <li>Microsoft Azure</li><li>Google Cloud Platform</li><li>Linux</li><li>macOS</li><li>Windows</li>
           </ul>
         </div>
 
-        <div class="skill-group" data-reveal>
+        <div class="skill-group">
           <h3>Security</h3>
           <ul class="chips">
             <li>Keycloak</li><li>Authentication</li><li>Role-Based Access Control</li><li>Secure Coding</li>
           </ul>
         </div>
 
-        <div class="skill-group" data-reveal>
+        <div class="skill-group">
           <h3>Ways of working</h3>
           <ul class="chips">
             <li>Agile / Scrum</li><li>Technical Troubleshooting</li><li>Stakeholder Communication</li>
@@ -430,7 +429,7 @@
 
     <!-- ── Contact ────────────────────────────────────────── -->
     <section id="contact" class="section" aria-labelledby="contact-title">
-      <div class="contact-card" data-reveal>
+      <div class="contact-card">
         <p class="eyebrow">Contact</p>
         <h2 id="contact-title">Let&rsquo;s connect.</h2>
         <p class="contact-lead">
