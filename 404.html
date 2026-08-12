@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>404 — Page not found | Deema Wattegedara</title>
+  <meta name="description" content="That page doesn't exist. Head back to the homepage." />
+  <meta name="robots" content="noindex" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem("theme");
+        root.dataset.theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      } catch (e) { root.dataset.theme = "dark"; }
+    })();
+  </script>
+  <style>
+    .error-page {
+      min-height: 100svh;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      text-align: center;
+      gap: 1.25rem;
+      padding: var(--gutter);
+    }
+    .error-code {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: clamp(4.5rem, 18vw, 10rem);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .error-page p {
+      max-width: 42ch;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="error-page">
+    <p class="eyebrow">Error</p>
+    <span class="error-code">404</span>
+    <h1 style="font-size: var(--step-2)">This page doesn&rsquo;t exist.</h1>
+    <p>The link may be out of date, or the page has moved. Everything worth seeing is on the homepage.</p>
+    <a class="btn primary" href="/">
+      Back to homepage
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+    </a>
+  </main>
+</body>
+</html>
