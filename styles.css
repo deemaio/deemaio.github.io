@@ -397,30 +397,58 @@ p {
 [data-theme="light"] .theme-toggle .icon-sun { display: none; }
 [data-theme="light"] .theme-toggle .icon-moon { display: block; }
 
+/* Burger icon: bars are absolutely centred so the open/closed geometry is exact
+   rather than depending on flex gaps lining up with the rotation offsets. */
 .nav-toggle {
+  position: relative;
   display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 38px;
-  height: 38px;
-  padding: 0 8px;
-  border-radius: 11px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--surface);
+  color: var(--text);
+  transition: background-color 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+
+.nav-toggle:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
 }
 
 .nav-toggle span {
-  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
   height: 2px;
   border-radius: 2px;
-  background: var(--text);
-  transition: transform 0.3s var(--ease), opacity 0.2s var(--ease);
+  background: currentColor;
+  transition: transform 0.3s var(--ease), opacity 0.18s var(--ease),
+    width 0.3s var(--ease);
 }
 
-.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav-toggle span:nth-child(1) { transform: translate(-50%, -50%) translateY(-6px); }
+.nav-toggle span:nth-child(2) { transform: translate(-50%, -50%); width: 12px; }
+.nav-toggle span:nth-child(3) { transform: translate(-50%, -50%) translateY(6px); }
+
+.nav-toggle[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--accent-2) 55%, transparent);
+  color: var(--accent-2);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  width: 0;
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
 
 /* ── 5. Hero ─────────────────────────────────────────────────────────────── */
 
@@ -468,6 +496,14 @@ p {
   border-radius: 50%;
   background: inherit;
   animation: ping 2.4s var(--ease) infinite;
+}
+
+/* Transform only, deliberately. If this animation never ticks the menu is
+   still fully opaque — it just appears without the slide. */
+@keyframes menu-in {
+  from {
+    transform: translateY(-8px);
+  }
 }
 
 @keyframes ping {
@@ -1145,9 +1181,12 @@ p {
 @media (max-width: 860px) {
   .nav-toggle { display: flex; }
 
+  /* Toggled with `display`, not opacity/visibility: if the entrance animation
+     never runs, the menu is still shown rather than stranded invisible. */
   .nav-links {
+    display: none;
     position: absolute;
-    top: 100%;
+    top: calc(100% + 6px);
     left: var(--gutter);
     right: var(--gutter);
     flex-direction: column;
@@ -1157,16 +1196,11 @@ p {
     border-radius: var(--radius);
     background: var(--surface-solid);
     box-shadow: var(--shadow);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-8px);
-    transition: opacity 0.28s var(--ease), transform 0.28s var(--ease), visibility 0.28s;
   }
 
   .nav-links.is-open {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
+    display: flex;
+    animation: menu-in 0.26s var(--ease);
   }
 
   .nav-links a {
