@@ -77,50 +77,6 @@
     });
   }
 
-  /* ── Scroll reveal ─────────────────────────────────────────────────────────
-     Deliberately driven by the throttled scroll pass rather than an
-     IntersectionObserver: a fast flick or an in-page anchor jump can move an
-     element from below the viewport to above it inside a single frame, which
-     crosses no IO threshold, fires no callback, and would strand that element
-     at opacity 0 forever. A geometry check every frame cannot miss.           */
-
-  var pending = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
-
-  function revealInView() {
-    if (!pending.length) return;
-    var limit = window.innerHeight * 0.9;
-
-    pending = pending.filter(function (el) {
-      // Keep only what is still below the reveal band; everything else shows.
-      if (el.getBoundingClientRect().top > limit) return true;
-      el.classList.add("is-visible");
-      return false;
-    });
-  }
-
-  function revealAll() {
-    pending.forEach(function (el) {
-      el.classList.add("is-visible");
-    });
-    pending = [];
-  }
-
-  if (reduceMotion) {
-    revealAll();
-  } else {
-    // Stagger siblings so groups cascade in instead of popping together.
-    pending.forEach(function (el) {
-      var index = Array.prototype.indexOf.call(el.parentElement.children, el);
-      el.style.transitionDelay = Math.min(index, 4) * 60 + "ms";
-    });
-    revealInView();
-    // Safety net for layout shifts (late fonts, rotation) that outrun scrolling.
-    window.addEventListener("resize", revealInView, { passive: true });
-    window.addEventListener("load", revealInView);
-    // Last resort: an animation that never plays beats content that never shows.
-    setTimeout(revealAll, 3000);
-  }
-
   /* ── Header state + scroll progress ────────────────────────────────────── */
 
   var header = document.getElementById("site-header");
@@ -136,7 +92,6 @@
     if (progress) {
       progress.style.setProperty("--progress", max > 0 ? String(y / max) : "0");
     }
-    revealInView();
   }
 
   var ticking = false;
@@ -158,47 +113,6 @@
     toTop.addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     });
-  }
-
-  /* ── Animated stat counters ────────────────────────────────────────────── */
-
-  var counters = document.querySelectorAll("[data-count]");
-
-  if (counters.length && "IntersectionObserver" in window && !reduceMotion) {
-    var countObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          countObserver.unobserve(entry.target);
-          countUp(entry.target);
-        });
-      },
-      { threshold: 0.6 }
-    );
-
-    counters.forEach(function (el) {
-      countObserver.observe(el);
-    });
-  }
-
-  function countUp(el) {
-    var target = parseInt(el.dataset.count, 10);
-    if (isNaN(target)) return;
-
-    var duration = 900;
-    var start = null;
-
-    function step(timestamp) {
-      if (start === null) start = timestamp;
-      var t = Math.min((timestamp - start) / duration, 1);
-      // easeOutCubic
-      var eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = String(Math.round(eased * target));
-      if (t < 1) requestAnimationFrame(step);
-    }
-
-    el.textContent = "0";
-    requestAnimationFrame(step);
   }
 
   /* ── Scrollspy for nav links ───────────────────────────────────────────── */
